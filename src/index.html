@@ -27,21 +27,21 @@
   </a>
   <ul class="nav-links">
     <li><a href="#diferenciais">Por que nós</a></li>
-    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="camisas.html">Camisas</a></li>
     <li><a href="#sobre">Sobre</a></li>
     <li><a href="#contato" class="nav-cta">Encomendar</a></li>
   </ul>
   <button id="btn-tema" class="btn-tema" title="Alternar modo claro/escuro">🌙</button>
 </nav>
 
-<!-- HERO — camisa destaque: Brasil Amarela -->
+<!-- HERO — texto + carrossel de camisas (sem destaque) -->
 <section class="hero" id="inicio">
   <div class="hero-left">
     <span class="hero-tag">✦ Nova coleção disponível</span>
     <h1 class="hero-titulo">Camisas que<br>elevam seu <em>estilo</em></h1>
     <p class="hero-subtitulo">Peças selecionadas com qualidade superior. A OLGAR Imports traz o melhor em camisas importadas para você vestir com classe e personalidade.</p>
     <div class="hero-botoes">
-      <a href="#catalogo" class="btn-primario">Ver catálogo</a>
+      <a href="camisas.html" class="btn-primario">Ver todas as camisas</a>
       <a href="#contato" class="btn-secundario">Encomendar</a>
     </div>
     <div class="hero-stats">
@@ -51,19 +51,12 @@
     </div>
   </div>
   <div class="hero-right">
-    <div class="hero-card">
-      <div class="camisa-destaque">
-        <span class="badge-novo">Destaque</span>
-        <img src="img/camisas/seleção/brasil1.jpg" alt="Brasil Amarela" style="width:100%;height:100%;object-fit:cover;border-radius:2px;">
-      </div>
-      <div class="camisa-info">
-        <h3>Brasil Amarela 2026</h3>
-        <p>Seleção Brasileira — edição oficial</p>
-      </div>
-      <div class="camisa-preco">
-        <span class="preco">R$ 199,90</span>
-        <button class="btn-mini">Quero esta</button>
-      </div>
+    <!-- CARROSSEL — as camisas são carregadas pelo script.js a partir do camisas.js -->
+    <div class="carrossel" aria-label="Camisas OLGAR Imports">
+      <div class="carrossel-track" id="carrosselTrack"></div>
+      <button type="button" class="carrossel-seta carrossel-seta-esq" id="carrosselEsq" aria-label="Anterior">&#8249;</button>
+      <button type="button" class="carrossel-seta carrossel-seta-dir" id="carrosselDir" aria-label="Próxima">&#8250;</button>
+      <a href="camisas.html" class="carrossel-ver-todas">Ver todas as camisas &rarr;</a>
     </div>
   </div>
 </section>
@@ -94,161 +87,6 @@
       <h3 class="dif-titulo">Atendimento Real</h3>
       <p class="dif-texto">Fale diretamente conosco pelo WhatsApp. Respondemos rápido e ajudamos você a encontrar a camisa ideal.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============================================================
-  CATÁLOGO — COMO ADICIONAR UMA CAMISA NOVA
-  ══════════════════════════════════════════
-  1. Coloque a foto em: img/camisas/seleção/ ou img/camisas/clubes/
-  2. Copie um bloco abaixo e cole antes de: ADICIONE NOVOS AQUI
-  3. Ajuste data-categoria para "Seleções" ou "Clubes"
-  ============================================================ -->
-<section id="catalogo">
-  <div class="catalogo-header">
-    <div>
-      <div class="secao-tag">Nosso catálogo</div>
-      <h2 class="secao-titulo">Escolha a sua favorita</h2>
-    </div>
-    <div class="filtros">
-      <button class="filtro-btn ativo">Todos</button>
-      <button class="filtro-btn">Seleções</button>
-      <button class="filtro-btn">Clubes</button>
-    </div>
-  </div>
-
-  <div class="produtos-grid">
-
-    <!-- SELEÇÃO 1 — Brasil Amarela -->
-    <div class="produto-card" data-categoria="Seleções">
-      <div class="produto-img">
-        <span class="produto-badge badge-destaque">Destaque</span>
-        <img src="img/camisas/seleção/brasil1.jpg" alt="Brasil Amarela">
-      </div>
-      <div class="produto-info">
-        <div class="produto-cat">Seleções</div>
-        <h3 class="produto-nome">Brasil Amarela 2026</h3>
-        <p class="produto-desc">A camisa mais icônica do futebol. Verde e amarelo que fazem o coração bater mais forte.</p>
-        <div class="produto-footer">
-          <div class="produto-footer-topo">
-            <div class="produto-preco">R$ 199,90</div>
-            <button type="button" class="btn-medidas" onclick="abrirMedidas()">📏 Tabela de medidas</button>
-          </div>
-          <div class="tamanhos">
-            <div class="tam">P</div><div class="tam">M</div><div class="tam">G</div><div class="tam">GG</div><div class="tam">2XL</div><div class="tam">3XL</div>
-        </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SELEÇÃO 2 — Brasil Azul -->
-    <div class="produto-card" data-categoria="Seleções">
-      <div class="produto-img">
-        <span class="produto-badge badge-novo2">Novo</span>
-        <img src="img/camisas/seleção/brasil2.jpg" alt="Brasil Azul">
-      </div>
-      <div class="produto-info">
-        <div class="produto-cat">Seleções</div>
-        <h3 class="produto-nome">Brasil Azul 2026</h3>
-        <p class="produto-desc">O segundo uniforme da Seleção com o azul que representa nossa riqueza natural.</p>
-        <div class="produto-footer">
-          <div class="produto-footer-topo">
-            <div class="produto-preco">R$ 199,90</div>
-            <button type="button" class="btn-medidas" onclick="abrirMedidas()">📏 Tabela de medidas</button>
-          </div>
-          <div class="tamanhos">
-            <div class="tam">P</div><div class="tam">M</div><div class="tam">G</div><div class="tam">GG</div><div class="tam">2XL</div><div class="tam">3XL</div>
-        </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SELEÇÃO 3 — Argentina -->
-    <div class="produto-card" data-categoria="Seleções">
-      <div class="produto-img">
-        <img src="img/camisas/seleção/argentina1.jpg" alt="Argentina">
-      </div>
-      <div class="produto-info">
-        <div class="produto-cat">Seleções</div>
-        <h3 class="produto-nome">Argentina 2026</h3>
-        <p class="produto-desc">A camisa dos campeões do mundo. Listras azul e branca com tradição e garra.</p>
-        <div class="produto-footer">
-          <div class="produto-footer-topo">
-            <div class="produto-preco">R$ 199,90</div>
-            <button type="button" class="btn-medidas" onclick="abrirMedidas()">📏 Tabela de medidas</button>
-          </div>
-          <div class="tamanhos">
-            <div class="tam">P</div><div class="tam">M</div><div class="tam">G</div><div class="tam">GG</div><div class="tam">2XL</div><div class="tam">3XL</div>
-        </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SELEÇÃO 4 — Portugal -->
-    <div class="produto-card" data-categoria="Seleções">
-      <div class="produto-img">
-        <img src="img/camisas/seleção/portugal.jpg" alt="Portugal">
-      </div>
-      <div class="produto-info">
-        <div class="produto-cat">Seleções</div>
-        <h3 class="produto-nome">Portugal 2026</h3>
-        <p class="produto-desc">O vermelho e verde da seleção portuguesa com design moderno e acabamento premium.</p>
-        <div class="produto-footer">
-          <div class="produto-footer-topo">
-            <div class="produto-preco">R$ 199,90</div>
-            <button type="button" class="btn-medidas" onclick="abrirMedidas()">📏 Tabela de medidas</button>
-          </div>
-          <div class="tamanhos">
-            <div class="tam">P</div><div class="tam">M</div><div class="tam">G</div><div class="tam">GG</div><div class="tam">2XL</div><div class="tam">3XL</div>
-        </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- CLUBE 1 — Grêmio -->
-    <div class="produto-card" data-categoria="Clubes">
-      <div class="produto-img">
-        <img src="img/camisas/clubes/brasileirão/gremio/26_27/gremio1_frente.webp" alt="Grêmio">
-      </div>
-      <div class="produto-info">
-        <div class="produto-cat">Clubes</div>
-        <h3 class="produto-nome">Grêmio 2026</h3>
-        <p class="produto-desc">O manto imortal do Tricolor Gaúcho. Azul, preto e branco que representam uma das maiores torcidas do Brasil.</p>
-        <div class="produto-footer">
-          <div class="produto-footer-topo">
-            <div class="produto-preco">R$ 169,90</div>
-            <button type="button" class="btn-medidas" onclick="abrirMedidas()">📏 Tabela de medidas</button>
-          </div>
-          <div class="tamanhos">
-            <div class="tam">P</div><div class="tam">M</div><div class="tam">G</div><div class="tam">GG</div><div class="tam">2XL</div><div class="tam">3XL</div>
-        </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- CLUBE 2 — Internacional -->
-    <div class="produto-card" data-categoria="Clubes">
-      <div class="produto-img">
-        <img src="img/camisas/clubes/brasileirão/internacional/26_27/inter1_frente.webp " alt="Internacional">
-      </div>
-      <div class="produto-info">
-        <div class="produto-cat">Clubes</div>
-        <h3 class="produto-nome">Internacional 2026</h3>
-        <p class="produto-desc">O vermelho do Colorado que pulsa forte no coração do Rio Grande do Sul e do Brasil.</p>
-        <div class="produto-footer">
-          <div class="produto-footer-topo">
-            <div class="produto-preco">R$ 169,90</div>
-            <button type="button" class="btn-medidas" onclick="abrirMedidas()">📏 Tabela de medidas</button>
-          </div>
-          <div class="tamanhos">
-            <div class="tam">P</div><div class="tam">M</div><div class="tam">G</div><div class="tam">GG</div><div class="tam">2XL</div><div class="tam">3XL</div>
-        </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ADICIONE NOVOS PRODUTOS AQUI -->
-
   </div>
 </section>
 
@@ -349,7 +187,7 @@
   <span>© 2026 OLGAR Imports — Todos os direitos reservados</span>
   <div class="footer-links">
     <a href="#inicio">Início</a>
-    <a href="#catalogo">Catálogo</a>
+    <a href="camisas.html">Camisas</a>
     <a href="#contato">Contato</a>
   </div>
 </footer>
@@ -374,6 +212,7 @@
           <img src="img/site/medida_retro.jpg"    data-titulo="Retrô"     alt="Tabela de medidas — Retrô">
         </div>
       </div>
+      
 
       <button type="button" class="medidas-seta medidas-seta-dir" onclick="moverMedidas(1)" aria-label="Próxima tabela">&#8250;</button>
     </div>
@@ -382,6 +221,7 @@
   </div>
 </div>
 
+<script src="camisas.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

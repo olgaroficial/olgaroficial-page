@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camisas — OLGAR Imports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="/olgaroficial-page/src/img/site/logo_preta.png">
+</head>
+<body>
+
+<!-- BOTÃO WHATSAPP FLUTUANTE -->
+<a class="whatsapp-btn"
+   href="https://wa.me/5554992940913?text=Olá!%20Tenho%20interesse%20nas%20camisas%20da%20OLGAR%20Imports."
+   target="_blank" title="Fale conosco no WhatsApp">
+  <img src="img/site/whatsapp.png" alt="WhatsApp">
+</a>
+
+<!-- NAVEGAÇÃO -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img id="logo-nav" src="img/site/logo_colorido.png" alt="OLGAR Imports">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html#diferenciais">Por que nós</a></li>
+    <li><a href="camisas.html">Camisas</a></li>
+    <li><a href="index.html#sobre">Sobre</a></li>
+    <li><a href="index.html#contato" class="nav-cta">Encomendar</a></li>
+  </ul>
+  <button id="btn-tema" class="btn-tema" title="Alternar modo claro/escuro">🌙</button>
+</nav>
+
+<!-- CATÁLOGO COMPLETO
+     As camisas NÃO são escritas aqui: vêm do arquivo camisas.js.
+     Para adicionar uma camisa, edite o camisas.js. -->
+<section id="catalogo" class="catalogo-pagina">
+  <a href="index.html" class="voltar-link">&larr; Voltar ao início</a>
+
+  <div class="catalogo-header">
+    <div>
+      <div class="secao-tag">Nosso catálogo</div>
+      <h2 class="secao-titulo">Escolha a sua favorita</h2>
+    </div>
+    <div class="filtros">
+      <button type="button" class="filtro-btn ativo">Todos</button>
+      <button type="button" class="filtro-btn">Seleções</button>
+      <button type="button" class="filtro-btn">Clubes</button>
+    </div>
+  </div>
+
+  <input type="search" id="buscaCamisa" class="busca-camisa" placeholder="🔍 Buscar camisa (ex: Brasil, Grêmio...)" aria-label="Buscar camisa">
+  <p class="catalogo-contador" id="catalogoContador"></p>
+
+  <div class="produtos-grid" id="produtosGrid"></div>
+  <p class="catalogo-vazio" id="catalogoVazio" hidden>Nenhuma camisa encontrada. Tente outra busca ou fale com a gente no WhatsApp!</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img class="footer-logo-img" src="img/site/logo_branca.png" alt="OLGAR Imports">
+  <span>© 2026 OLGAR Imports — Todos os direitos reservados</span>
+  <div class="footer-links">
+    <a href="index.html">Início</a>
+    <a href="camisas.html">Camisas</a>
+    <a href="index.html#contato">Contato</a>
+  </div>
+</footer>
+
+<!-- MODAL — TABELA DE MEDIDAS (carrossel manual) -->
+<div class="medidas-modal" id="medidasModal" role="dialog" aria-modal="true" aria-label="Tabela de medidas">
+  <div class="medidas-modal-overlay" onclick="fecharMedidas()"></div>
+  <div class="medidas-modal-conteudo">
+    <button type="button" class="medidas-modal-fechar" onclick="fecharMedidas()" aria-label="Fechar">✕</button>
+
+    <h3 class="medidas-modal-titulo" id="medidasTitulo">Tabela de medidas</h3>
+
+    <div class="medidas-carrossel">
+      <button type="button" class="medidas-seta medidas-seta-esq" onclick="moverMedidas(-1)" aria-label="Tabela anterior">&#8249;</button>
+
+      <div class="medidas-viewport" id="medidasViewport">
+        <div class="medidas-track" id="medidasTrack">
+          <img src="img/site/medida_torcedor.jpg" data-titulo="Torcedor"  alt="Tabela de medidas — Torcedor">
+          <img src="img/site/medida_jogador.jpg"  data-titulo="Jogador"   alt="Tabela de medidas — Jogador">
+          <img src="img/site/medida_feminina.jpg" data-titulo="Feminina"  alt="Tabela de medidas — Feminina">
+          <img src="img/site/medida_infantil.jpg" data-titulo="Infantil"  alt="Tabela de medidas — Infantil">
+          <img src="img/site/medida_retro.jpg"    data-titulo="Retrô"     alt="Tabela de medidas — Retrô">
+        </div>
+      </div>
+      
+
+      <button type="button" class="medidas-seta medidas-seta-dir" onclick="moverMedidas(1)" aria-label="Próxima tabela">&#8250;</button>
+    </div>
+
+    <div class="medidas-dots" id="medidasDots"></div>
+  </div>
+</div>
+
+<script src="camisas.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

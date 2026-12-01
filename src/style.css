@@ -284,6 +284,7 @@ nav {
   justify-content: center;
   position: relative;
   overflow: hidden;
+  min-width: 0;
   padding: 6rem 3rem 3rem;
   transition: background 0.3s;
 }
@@ -1160,9 +1161,9 @@ footer {
   nav { padding: 1rem 1.5rem; }
   .nav-links { display: none; }
 
-  .hero { grid-template-columns: 1fr; }
-  .hero-left { padding: 7rem 2rem 3rem; }
-  .hero-right { display: none; }
+  .hero { grid-template-columns: 1fr; min-height: auto; padding: 0; }
+  .hero-left { padding: 3rem 2rem 3rem; }
+  .hero-right { order: -1; padding: 6rem 1.25rem 2rem; }   /* carrossel aparece primeiro no celular */
 
   section { padding: 4rem 2rem; }
   .diferenciais-grid { grid-template-columns: 1fr 1fr; }
@@ -1248,4 +1249,157 @@ footer {
 .form-campo label:has(+ select[required]),
 .form-campo label:has(+ textarea[required]) {
   /* fallback — via JS abaixo */
+}
+
+/* ============================================================
+   CARROSSEL DA PÁGINA INICIAL (sem destaque)
+   ============================================================ */
+.carrossel {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  z-index: 1;
+}
+
+.carrossel-track {
+  display: flex;
+  gap: 16px;                      /* se mudar, ajuste também o "+ 16" no script.js */
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.carrossel-track::-webkit-scrollbar { display: none; }
+
+.carrossel-slide {
+  flex: 0 0 calc((100% - 16px) / 2);   /* 2 camisas por vez no computador */
+  scroll-snap-align: start;
+  background: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: 4px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--texto);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s, background 0.3s;
+}
+.carrossel-slide:hover { transform: translateY(-4px); }
+
+.slide-img {
+  aspect-ratio: 1 / 1;
+  background: var(--roxo-bg);
+}
+.slide-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.slide-nome {
+  padding: 0.9rem 1rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.carrossel-seta {
+  position: absolute;
+  top: calc(50% - 2rem);
+  width: 42px; height: 42px;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--roxo);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition: background 0.2s, color 0.2s;
+}
+.carrossel-seta:hover { background: var(--roxo); color: #fff; }
+.carrossel-seta-esq { left: -14px; }
+.carrossel-seta-dir { right: -14px; }
+
+.carrossel-ver-todas {
+  display: block;
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--roxo);
+  text-decoration: none;
+}
+.carrossel-ver-todas:hover { color: var(--roxo-escuro); text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .carrossel-slide { flex-basis: 100%; }   /* 1 camisa por vez no celular */
+  .carrossel-seta-esq { left: -4px; }
+  .carrossel-seta-dir { right: -4px; }
+}
+
+/* ============================================================
+   PÁGINA DO CATÁLOGO (camisas.html)
+   ============================================================ */
+.catalogo-pagina { padding-top: 8rem; min-height: 100vh; }
+
+.voltar-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--roxo);
+  text-decoration: none;
+}
+.voltar-link:hover { text-decoration: underline; }
+
+.busca-camisa {
+  width: 100%;
+  max-width: 420px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.75rem;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.9rem;
+  color: var(--texto);
+  background: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: 2px;
+  outline: none;
+}
+.busca-camisa:focus { border-color: var(--roxo-claro); }
+
+.catalogo-contador {
+  font-size: 0.8rem;
+  color: var(--texto-muted);
+  margin-bottom: 1.5rem;
+}
+
+.catalogo-vazio {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.catalogo-pagina .produtos-grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.catalogo-pagina .produto-card { cursor: default; }
+.catalogo-pagina .produto-img { height: auto; aspect-ratio: 1 / 1; }
+.catalogo-pagina .produto-img img { height: 100%; padding: 0; }
+.catalogo-pagina .produto-nome { margin-bottom: 0.75rem; }
+.catalogo-pagina .produto-preco { white-space: nowrap; }
+.catalogo-pagina .produto-footer-topo { flex-wrap: wrap; gap: 0.5rem; }
+
+.btn-encomendar {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 0.8rem;
 }

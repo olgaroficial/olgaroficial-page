@@ -1,5 +1,7 @@
 /* ============================================================
    OLGAR IMPORTS — script.js
+   Usado nas duas páginas (index.html e camisas.html).
+   As camisas ficam cadastradas em camisas.js.
    ============================================================ */
 
 /* ── LOGOS ── */
@@ -11,71 +13,6 @@ const LOGO_SOBRE_FOOTER = 'img/site/logo_preta.png';
 const EMAILJS_SERVICE  = 'service_ahah9dk';
 const EMAILJS_TEMPLATE = 'template_3s1da5l';
 const EMAILJS_KEY      = 'aSf1AcDjvfLJ7pE63';
-
-/* ============================================================
-   DADOS DAS SELEÇÕES
-   Edite aqui para adicionar, remover ou renomear seleções.
-   Cada objeto tem:
-     id       → chave única (sem espaços, sem acentos)
-     nome     → nome exibido na aba e no card
-     bandeira → emoji da bandeira
-     arq1     → nome do arquivo da camisa principal (pasta seleção/)
-     arq2     → nome do arquivo da camisa visitante (null se não tiver)
-     preco    → preço a exibir
-   ============================================================ */
-const SELECOES = [
-  { id:'brasil',       nome:'Brasil',          bandeira:'🇧🇷', arq1:'brasil1.jpg',        arq2:'brasil2.jpg',        preco:'R$ 159,90' },
-  { id:'argentina',    nome:'Argentina',       bandeira:'🇦🇷', arq1:'argentina1.jpg',      arq2:'argentina2.jpg',     preco:'R$ 159,90' },
-  { id:'portugal',     nome:'Portugal',        bandeira:'🇵🇹', arq1:'portugal.jpg',        arq2:'portugal2.jpg',      preco:'R$ 159,90' },
-  { id:'franca',       nome:'França',          bandeira:'🇫🇷', arq1:'frança1.jpg',         arq2:'frança2.jpg',        preco:'R$ 159,90' },
-  { id:'espanha',      nome:'Espanha',         bandeira:'🇪🇸', arq1:'espanha1.jpg',        arq2:'espanha2.jpg',       preco:'R$ 159,90' },
-  { id:'alemanha',     nome:'Alemanha',        bandeira:'🇩🇪', arq1:'alemanha1.jpg',       arq2:'alemanha2.jpg',      preco:'R$ 159,90' },
-  { id:'holanda',      nome:'Holanda',         bandeira:'🇳🇱', arq1:'holanda1.jpg',        arq2:'holanda2.jpg',       preco:'R$ 159,90' },
-  { id:'belgica',      nome:'Bélgica',         bandeira:'🇧🇪', arq1:'belgica1.jpg',        arq2:'belgica2.jpg',       preco:'R$ 159,90' },
-  { id:'uruguai',      nome:'Uruguai',         bandeira:'🇺🇾', arq1:'uruguai1.jpg',        arq2:'uruguai2.jpg',       preco:'R$ 159,90' },
-  { id:'colombia',     nome:'Colômbia',        bandeira:'🇨🇴', arq1:'colombia1.jpg',       arq2:'colombia2.jpg',      preco:'R$ 159,90' },
-  { id:'mexico',       nome:'México',          bandeira:'🇲🇽', arq1:'mexico1.jpg',         arq2:'mexico2.jpg',        preco:'R$ 159,90' },
-  { id:'usa',          nome:'EUA',             bandeira:'🇺🇸', arq1:'usa1.jpg',            arq2:'usa2.jpg',           preco:'R$ 159,90' },
-  { id:'canada',       nome:'Canadá',          bandeira:'🇨🇦', arq1:'canada1.jpg',         arq2:'canada2.jpg',        preco:'R$ 159,90' },
-  { id:'marrocos',     nome:'Marrocos',        bandeira:'🇲🇦', arq1:'marrocos1.jpg',       arq2:'marrocos2.jpg',      preco:'R$ 159,90' },
-  { id:'senegal',      nome:'Senegal',         bandeira:'🇸🇳', arq1:'senegal1.jpg',        arq2:'senegal2.jpg',       preco:'R$ 159,90' },
-  { id:'coreiadosul',  nome:'Coreia do Sul',   bandeira:'🇰🇷', arq1:'coreiadosul1.jpg',    arq2:'coreiadosul2.jpg',   preco:'R$ 159,90' },
-  { id:'japao',        nome:'Japão',           bandeira:'🇯🇵', arq1:'japão1.jpg',          arq2:null,                 preco:'R$ 159,90' },
-  { id:'australia',    nome:'Austrália',       bandeira:'🇦🇺', arq1:'australia1.jpg',      arq2:'australia2.jpg',     preco:'R$ 159,90' },
-  { id:'equador',      nome:'Equador',         bandeira:'🇪🇨', arq1:'equador1.jpg',        arq2:'equador2.jpg',       preco:'R$ 159,90' },
-  { id:'paraguai',     nome:'Paraguai',        bandeira:'🇵🇾', arq1:'paraguai1.jpg',       arq2:'paraguai2.jpg',      preco:'R$ 159,90' },
-  { id:'turquia',      nome:'Turquia',         bandeira:'🇹🇷', arq1:'turquia1.jpg',        arq2:'turquia2.jpg',       preco:'R$ 159,90' },
-  { id:'suecia',       nome:'Suécia',          bandeira:'🇸🇪', arq1:'suecia1.jpg',         arq2:'suecia2.jpg',        preco:'R$ 159,90' },
-  { id:'noruega',      nome:'Noruega',         bandeira:'🇳🇴', arq1:'noruega1.jpg',        arq2:'noruega2.jpg',       preco:'R$ 159,90' },
-  { id:'suica',        nome:'Suíça',           bandeira:'🇨🇭', arq1:'suíça1.jpg',          arq2:'suíça2.jpg',         preco:'R$ 159,90' },
-  { id:'austria',      nome:'Áustria',         bandeira:'🇦🇹', arq1:'austria1.jpg',        arq2:'austria2.jpg',       preco:'R$ 159,90' },
-  { id:'escocia',      nome:'Escócia',         bandeira:'🏴󠁧󠁢󠁳󠁣󠁴󠁿', arq1:'escocia1.jpg',       arq2:'escocia2.jpg',      preco:'R$ 159,90' },
-  { id:'tchequia',     nome:'Tchéquia',        bandeira:'🇨🇿', arq1:'tchequia1.jpg',       arq2:'tchequia2.jpg',      preco:'R$ 159,90' },
-  { id:'bosnia',       nome:'Bósnia',          bandeira:'🇧🇦', arq1:'bosnia1.jpg',         arq2:'bosnia2.jpg',        preco:'R$ 159,90' },
-  { id:'tunisia',      nome:'Tunísia',         bandeira:'🇹🇳', arq1:'tunisia1.jpg',        arq2:'tunisia2.jpg',       preco:'R$ 159,90' },
-  { id:'egito',        nome:'Egito',           bandeira:'🇪🇬', arq1:'egito1.jpg',          arq2:'egito2.jpg',         preco:'R$ 159,90' },
-  { id:'africa',       nome:'África do Sul',   bandeira:'🇿🇦', arq1:'africa1.jpg',         arq2:'africa2.jpg',        preco:'R$ 159,90' },
-  { id:'rdcongo',      nome:'RD Congo',        bandeira:'🇨🇩', arq1:'rdcongo1.jpg',        arq2:'rdcongo2.jpg',       preco:'R$ 159,90' },
-  { id:'caboverde',    nome:'Cabo Verde',      bandeira:'🇨🇻', arq1:'caboverde1.jpg',      arq2:'caboverde2.jpg',     preco:'R$ 159,90' },
-  { id:'costadomarfim',nome:'Costa do Marfim', bandeira:'🇨🇮', arq1:'costadomarfim.jpg',   arq2:'costadomarfim2.jpg', preco:'R$ 159,90' },
-  { id:'arabiasaudita',nome:'Arábia Saudita',  bandeira:'🇸🇦', arq1:'arabiasaudita1.jpg',  arq2:'arabiasaudita2.jpg', preco:'R$ 159,90' },
-  { id:'iraque',       nome:'Iraque',          bandeira:'🇮🇶', arq1:'iraque1.jpg',         arq2:'iraque2.jpg',        preco:'R$ 159,90' },
-  { id:'ira',          nome:'Irã',             bandeira:'🇮🇷', arq1:'ira1.jpg',            arq2:'ira2.jpg',           preco:'R$ 159,90' },
-  { id:'jordania',     nome:'Jordânia',        bandeira:'🇯🇴', arq1:'jordania1.jpg',       arq2:null,                 preco:'R$ 159,90' },
-  { id:'qatar',        nome:'Qatar',           bandeira:'🇶🇦', arq1:'qatar1.jpg',          arq2:'qatar2.jpg',         preco:'R$ 159,90' },
-  { id:'novazelandia', nome:'Nova Zelândia',   bandeira:'🇳🇿', arq1:'novazelandia1.jpg',   arq2:'novazelandia2.jpg',  preco:'R$ 159,90' },
-  { id:'uzbequistao',  nome:'Uzbequistão',     bandeira:'🇺🇿', arq1:'uzbequistão1.jpg',    arq2:null,                 preco:'R$ 159,90' },
-  { id:'argelia',      nome:'Argélia',         bandeira:'🇩🇿', arq1:'argelia1.jpg',        arq2:'argelia2.jpg',       preco:'R$ 159,90' },
-  { id:'haiti',        nome:'Haiti',           bandeira:'🇭🇹', arq1:'haiti1.jpg',          arq2:'haiti2.jpg',         preco:'R$ 159,90' },
-  { id:'curacao',      nome:'Curaçao',         bandeira:'🇨🇼', arq1:'curaçao1.jpg',        arq2:'curaçao2.jpg',       preco:'R$ 159,90' },
-];
-
-const PASTA = 'img/camisas/seleção/';
-
-const CLUBES = [
-  { nome:'Grêmio 2026',        arq:'img/camisas/clubes/gremio_2026.webp', preco:'R$ 144,90', badge:'badge-destaque', badgeLabel:'Gaúcho' },
-  { nome:'Internacional 2026', arq:'img/camisas/clubes/inter_2026.webp',  preco:'R$ 144,90', badge:'badge-sale',     badgeLabel:'Colorado' },
-];
 
 /* ============================================================
    TEMA — inicializa antes do DOM para evitar flash
@@ -90,7 +27,7 @@ const CLUBES = [
    MODAL — TABELA DE MEDIDAS (carrossel manual)
    Setas, bolinhas, teclado (← →) e arrastar com o dedo.
    Para adicionar outra tabela: basta incluir mais uma <img data-titulo="...">
-   dentro de #medidasTrack no index.html.
+   dentro de #medidasTrack no HTML.
    ============================================================ */
 let medidasAtual = 0;
 
@@ -175,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* ── Logos ── */
+  /* ── Logos e tema ── */
   const btnTema    = document.getElementById('btn-tema');
   const logoNav    = document.getElementById('logo-nav');
   const logoSobre  = document.getElementById('logo-sobre');
@@ -212,23 +149,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /* ── Filtros do catálogo ── */
-  document.querySelectorAll('.filtro-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('ativo'));
-      btn.classList.add('ativo');
-      const filtro = btn.textContent.trim();
-      document.querySelectorAll('.produto-card').forEach(card => {
-        const cat = card.getAttribute('data-categoria') || '';
-        card.style.display = (filtro === 'Todos' || cat === filtro) ? '' : 'none';
-      });
-    });
-  });
-
-  /* ── EmailJS ── */
-  emailjs.init(EMAILJS_KEY);
+  /* ── EmailJS (só existe na página inicial) ── */
   const form = document.querySelector('.contato-form');
-  if (form) {
+  if (form && typeof emailjs !== 'undefined') {
+    emailjs.init(EMAILJS_KEY);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const btn = form.querySelector('button[type="submit"]');
@@ -258,11 +182,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ── Btn mini hero → scroll contato ── */
-  document.querySelector('.btn-mini')?.addEventListener('click', () => {
-    document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' });
-  });
-
   /* ── Navbar sombra ao rolar ── */
   const navEl = document.querySelector('nav');
   window.addEventListener('scroll', () => {
@@ -270,227 +189,113 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ============================================================
-     GERA CARROSSEL com todas as camisas principais
+     CARROSSEL DA PÁGINA INICIAL
+     Mostra as camisas marcadas com  carrossel:true  no camisas.js.
+     Sem destaque: todas aparecem do mesmo jeito, passando sozinhas.
      ============================================================ */
-  const track  = document.getElementById('carrosselTrack');
-  const dotsEl = document.getElementById('carrosselDots');
-
-  SELECOES.forEach(s => {
-    const slide = document.createElement('div');
-    slide.className = 'carrossel-slide';
-    slide.innerHTML = `
-      <div class="slide-img">
-        <img src="${PASTA}${s.arq1}" alt="${s.nome}" loading="lazy">
-      </div>
-      <div class="slide-pais">${s.bandeira} ${s.nome}</div>
-      <div class="slide-nome">Uniforme Principal</div>
-      <div class="slide-preco">${s.preco}</div>
-    `;
-    track.appendChild(slide);
-  });
-
-  /* Carrossel lógica */
-  let carrosselAtual = 0;
-  function visiveis() {
-    return window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3;
-  }
-  function totalPaginas() { return Math.ceil(SELECOES.length / visiveis()); }
-
-  function buildDots() {
-    dotsEl.innerHTML = '';
-    for (let i = 0; i < totalPaginas(); i++) {
-      const dot = document.createElement('button');
-      dot.className = 'carrossel-dot' + (i === carrosselAtual ? ' ativo' : '');
-      dot.addEventListener('click', () => irPara(i));
-      dotsEl.appendChild(dot);
-    }
-  }
-
-  function irPara(p) {
-    carrosselAtual = Math.max(0, Math.min(p, totalPaginas() - 1));
-    const vis = visiveis();
-    const slideW = track.querySelector('.carrossel-slide')?.offsetWidth || 0;
-    const gap = 16;
-    track.style.transform = `translateX(-${carrosselAtual * vis * (slideW + gap)}px)`;
-    track.style.transition = 'transform 0.4s ease';
-    dotsEl.querySelectorAll('.carrossel-dot').forEach((d, i) => d.classList.toggle('ativo', i === carrosselAtual));
-  }
-
-  buildDots();
-  window.addEventListener('resize', () => { carrosselAtual = 0; buildDots(); irPara(0); });
-
-  let timer = setInterval(() => irPara((carrosselAtual + 1) % totalPaginas()), 4000);
-  track.addEventListener('mouseenter', () => clearInterval(timer));
-  track.addEventListener('mouseleave', () => { timer = setInterval(() => irPara((carrosselAtual + 1) % totalPaginas()), 4000); });
-
-  window.moverCarrossel = (dir) => irPara((carrosselAtual + dir + totalPaginas()) % totalPaginas());
-
-  /* ============================================================
-     GERA ABAS + CARDS DE SELEÇÃO
-     ============================================================ */
-  const abasEl  = document.getElementById('selecaoAbas');
-  const cardsEl = document.getElementById('selecaoCards');
-  const estado  = {}; /* principal(false) ou visitante(true) por seleção */
-
-  SELECOES.forEach((s, idx) => {
-    /* Aba */
-    const aba = document.createElement('button');
-    aba.className = 'selecao-aba' + (idx === 0 ? ' ativa' : '');
-    aba.setAttribute('data-selecao', s.id);
-    aba.textContent = `${s.bandeira} ${s.nome}`;
-    aba.addEventListener('click', () => {
-      document.querySelectorAll('.selecao-aba').forEach(a => a.classList.remove('ativa'));
-      aba.classList.add('ativa');
-      document.querySelectorAll('.selecao-card').forEach(c => {
-        c.classList.toggle('ativa', c.getAttribute('data-selecao') === s.id);
-      });
+  const track = document.getElementById('carrosselTrack');
+  if (track && typeof TODAS_CAMISAS !== 'undefined') {
+    TODAS_CAMISAS.filter(c => c.carrossel).forEach(c => {
+      const slide = document.createElement('a');
+      slide.className = 'carrossel-slide';
+      slide.href = 'camisas.html';
+      slide.innerHTML = `
+        <div class="slide-img"><img src="${c.img}" alt="${c.bandeira} ${c.nome}" loading="lazy"></div>
+        <div class="slide-nome">${c.bandeira} ${c.nome}</div>
+      `;
+      track.appendChild(slide);
     });
-    abasEl.appendChild(aba);
 
-    /* Card */
-    const temVisitante = !!s.arq2;
-    const card = document.createElement('div');
-    card.className = 'selecao-card' + (idx === 0 ? ' ativa' : '');
-    card.setAttribute('data-selecao', s.id);
+    const passo = () => {
+      const s = track.querySelector('.carrossel-slide');
+      return s ? s.offsetWidth + 16 : 300;   /* 16 = gap do CSS */
+    };
+    const proximo = () => {
+      const fim = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      if (fim) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else track.scrollBy({ left: passo(), behavior: 'smooth' });
+    };
+    const anterior = () => {
+      if (track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+      else track.scrollBy({ left: -passo(), behavior: 'smooth' });
+    };
 
-    card.innerHTML = `
-      <div class="uniforme-viewer">
-        <div class="uniforme-item" id="${s.id}-principal">
-          <div class="uniforme-img">
-            <div class="uniforme-badge">Principal</div>
-            <img src="${PASTA}${s.arq1}" alt="${s.nome} Principal" loading="lazy">
-          </div>
-          <div class="uniforme-info">
-            <div class="uniforme-pais">${s.bandeira} ${s.nome} — Uniforme Principal</div>
-            <h3 class="uniforme-nome">${s.nome} 2026</h3>
-            <p class="uniforme-desc">Uniforme oficial da seleção de ${s.nome} para a Copa do Mundo 2026. Tecido premium com acabamento impecável.</p>
-            <div class="uniforme-preco">${s.preco}</div>
-            <div class="uniforme-tamanhos">
-              <div class="tam">P</div><div class="tam">M</div><div class="tam">G</div><div class="tam">GG</div><div class="tam">2XL</div><div class="tam">3XL</div>
-            </div>
-            <button type="button" class="btn-medidas" onclick="abrirMedidas()" style="margin-top:0.75rem;">📏 Tabela de medidas</button>
-            <a href="#contato" class="btn-primario" style="margin-top:1.5rem;display:inline-block;">Encomendar esta camisa</a>
-          </div>
-        </div>
+    document.getElementById('carrosselDir')?.addEventListener('click', proximo);
+    document.getElementById('carrosselEsq')?.addEventListener('click', anterior);
 
-        ${temVisitante ? `
-        <div class="uniforme-nav">
-          <button class="uniforme-btn" id="${s.id}-btn" onclick="trocarUniforme('${s.id}')">
-            <span class="uniforme-btn-icon">→</span>
-            <span class="uniforme-btn-label" id="${s.id}-label">Ver Visitante</span>
-          </button>
-        </div>
-        <div class="uniforme-item oculto" id="${s.id}-visitante">
-          <div class="uniforme-img">
-            <div class="uniforme-badge visitante">Visitante</div>
-            <img src="${PASTA}${s.arq2}" alt="${s.nome} Visitante" loading="lazy">
-          </div>
-          <div class="uniforme-info">
-            <div class="uniforme-pais">${s.bandeira} ${s.nome} — Uniforme Visitante</div>
-            <h3 class="uniforme-nome">${s.nome} Visitante 2026</h3>
-            <p class="uniforme-desc">Segundo uniforme oficial de ${s.nome} para a Copa do Mundo 2026. Design alternativo com a mesma qualidade premium.</p>
-            <div class="uniforme-preco">${s.preco}</div>
-            <div class="uniforme-tamanhos">
-              <div class="tam">P</div><div class="tam">M</div><div class="tam">G</div><div class="tam">GG</div><div class="tam">2XL</div><div class="tam">3XL</div>
-            </div>
-            <button type="button" class="btn-medidas" onclick="abrirMedidas()" style="margin-top:0.75rem;">📏 Tabela de medidas</button>
-            <a href="#contato" class="btn-primario" style="margin-top:1.5rem;display:inline-block;">Encomendar esta camisa</a>
-          </div>
-        </div>` : ''}
-      </div>
-    `;
-    cardsEl.appendChild(card);
-  });
+    /* Passa sozinho a cada 3,5s; pausa com mouse/dedo em cima */
+    const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = null;
+    const iniciar = () => { if (!reduzir && !timer) timer = setInterval(proximo, 3500); };
+    const parar   = () => { clearInterval(timer); timer = null; };
+    track.addEventListener('mouseenter', parar);
+    track.addEventListener('mouseleave', iniciar);
+    track.addEventListener('touchstart', parar, { passive: true });
+    track.addEventListener('touchend', () => setTimeout(iniciar, 4000), { passive: true });
+    iniciar();
+  }
 
   /* ============================================================
-     GERA CATÁLOGO (seleções + clubes)
+     PÁGINA DO CATÁLOGO (camisas.html)
+     Gera os cards a partir do camisas.js + filtros + busca.
      ============================================================ */
   const grid = document.getElementById('produtosGrid');
+  if (grid && typeof TODAS_CAMISAS !== 'undefined') {
+    const contador = document.getElementById('catalogoContador');
+    const vazio    = document.getElementById('catalogoVazio');
+    const busca    = document.getElementById('buscaCamisa');
+    let filtroAtual = 'Todos';
 
-  SELECOES.forEach((s, idx) => {
-    const card = document.createElement('div');
-    card.className = 'produto-card';
-    card.setAttribute('data-categoria', 'Seleções');
-    card.innerHTML = `
-      <div class="produto-img">
-        ${idx === 0 ? '<span class="produto-badge badge-destaque">Destaque</span>' : ''}
-        <img src="${PASTA}${s.arq1}" alt="${s.nome}" loading="lazy">
-      </div>
-      <div class="produto-info">
-        <div class="produto-cat">Seleções</div>
-        <h3 class="produto-nome">${s.bandeira} ${s.nome} 2026</h3>
-        <p class="produto-desc">Uniforme oficial — principal${s.arq2 ? ' + visitante disponível' : ''}.</p>
-        <div class="produto-footer">
-          <div class="produto-footer-topo">
-            <div class="produto-preco">${s.preco}</div>
-            <button type="button" class="btn-medidas" onclick="abrirMedidas()">📏 Tabela de medidas</button>
-          </div>
-          <div class="tamanhos">
-            <div class="tam">P</div><div class="tam">M</div><div class="tam">G</div><div class="tam">GG</div><div class="tam">2XL</div><div class="tam">3XL</div>
+    TODAS_CAMISAS.forEach(c => {
+      const card = document.createElement('div');
+      card.className = 'produto-card';
+      card.dataset.categoria = c.cat;
+      card.dataset.busca = (c.nome + ' ' + c.cat).toLowerCase();
+      card.innerHTML = `
+        <div class="produto-img">
+          <img src="${c.img}" alt="${c.bandeira} ${c.nome}" loading="lazy">
+        </div>
+        <div class="produto-info">
+          <div class="produto-cat">${c.cat}</div>
+          <h3 class="produto-nome">${c.bandeira} ${c.nome}</h3>
+          <div class="produto-footer">
+            <div class="produto-footer-topo">
+              <div class="produto-preco">${c.preco}</div>
+              <button type="button" class="btn-medidas" onclick="abrirMedidas()">📏 Tabela de medidas</button>
+            </div>
+            <div class="tamanhos">
+              <div class="tam">P</div><div class="tam">M</div><div class="tam">G</div><div class="tam">GG</div><div class="tam">2XL</div><div class="tam">3XL</div>
+            </div>
+            <a class="btn-primario btn-encomendar" href="${linkWhatsapp((c.bandeira + ' ' + c.nome).trim())}" target="_blank" rel="noopener">Encomendar no WhatsApp</a>
           </div>
         </div>
-      </div>
-    `;
-    grid.appendChild(card);
-  });
+      `;
+      grid.appendChild(card);
+    });
 
-  CLUBES.forEach(c => {
-    const card = document.createElement('div');
-    card.className = 'produto-card';
-    card.setAttribute('data-categoria', 'Clubes');
-    card.innerHTML = `
-      <div class="produto-img">
-        <span class="produto-badge ${c.badge}">${c.badgeLabel}</span>
-        <img src="${c.arq}" alt="${c.nome}" loading="lazy">
-      </div>
-      <div class="produto-info">
-        <div class="produto-cat">Clubes</div>
-        <h3 class="produto-nome">${c.nome}</h3>
-        <p class="produto-desc">Camisa oficial do clube com qualidade premium.</p>
-        <div class="produto-footer">
-          <div class="produto-footer-topo">
-            <div class="produto-preco">${c.preco}</div>
-            <button type="button" class="btn-medidas" onclick="abrirMedidas()">📏 Tabela de medidas</button>
-          </div>
-          <div class="tamanhos">
-            <div class="tam">P</div><div class="tam">M</div><div class="tam">G</div><div class="tam">GG</div><div class="tam">2XL</div><div class="tam">3XL</div>
-          </div>
-        </div>
-      </div>
-    `;
-    grid.appendChild(card);
-  });
+    function aplicarFiltros() {
+      const termo = (busca?.value || '').trim().toLowerCase();
+      let visiveis = 0;
+      grid.querySelectorAll('.produto-card').forEach(card => {
+        const okCat   = filtroAtual === 'Todos' || card.dataset.categoria === filtroAtual;
+        const okBusca = !termo || card.dataset.busca.includes(termo);
+        const mostra  = okCat && okBusca;
+        card.style.display = mostra ? '' : 'none';
+        if (mostra) visiveis++;
+      });
+      if (contador) contador.textContent = visiveis + (visiveis === 1 ? ' camisa' : ' camisas');
+      if (vazio) vazio.hidden = visiveis !== 0;
+    }
 
-});
-
-/* ============================================================
-   TROCA PRINCIPAL ↔ VISITANTE
-   ============================================================ */
-const estadoUniforme = {};
-window.trocarUniforme = function(id) {
-  const mostraVisitante = !estadoUniforme[id];
-  estadoUniforme[id] = mostraVisitante;
-
-  const principal = document.getElementById(`${id}-principal`);
-  const visitante = document.getElementById(`${id}-visitante`);
-  const label     = document.getElementById(`${id}-label`);
-  const btn       = document.getElementById(`${id}-btn`);
-
-  if (mostraVisitante) {
-    principal?.classList.add('oculto');
-    visitante?.classList.remove('oculto');
-    visitante?.classList.add('entrando');
-    if (label) label.textContent = '← Ver Principal';
-    if (btn) btn.querySelector('.uniforme-btn-icon').textContent = '←';
-  } else {
-    visitante?.classList.add('oculto');
-    principal?.classList.remove('oculto');
-    principal?.classList.add('entrando');
-    if (label) label.textContent = 'Ver Visitante →';
-    if (btn) btn.querySelector('.uniforme-btn-icon').textContent = '→';
+    document.querySelectorAll('.filtro-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('ativo'));
+        btn.classList.add('ativo');
+        filtroAtual = btn.textContent.trim();
+        aplicarFiltros();
+      });
+    });
+    busca?.addEventListener('input', aplicarFiltros);
+    aplicarFiltros();
   }
-  setTimeout(() => {
-    principal?.classList.remove('entrando');
-    visitante?.classList.remove('entrando');
-  }, 400);
-};
+});
